@@ -1,10 +1,11 @@
+import os
 import pymysql
 
 conn = pymysql.connect(
-    host = 'localhost',
-    user = 'root',
-    password = '',
-    database = 'fastapi_lab'
+    host='localhost',
+    user='root',
+    password=os.environ.get("DB_PASSWORD", ""),
+    database='fastapi_lab'
 )
 
 cursor = conn.cursor()
